@@ -1,0 +1,165 @@
+<div class="page-container">
+  <!-- Overlay -->
+  <div class="sidebar-overlay" *ngIf="mostrarSidebar" (click)="toggleSidebar()"></div>
+  <!-- Sidebar -->
+  <app-drawer [isOpen]="mostrarSidebar" (toggle)="toggleSidebar()" (logout)="logout()"></app-drawer>
+  <header class="app-header">
+    <div class="menu-icon" (click)="toggleSidebar()">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+    <h1 class="main-title">Gestión de Rutinas</h1>
+    <div class="header-actions">
+      <button class="btn btn-primary" (click)="nuevaRutina()">
+        <span class="plus">+</span>
+        Nueva Rutina
+      </button>
+    </div>
+  </header>
+
+  <main class="content-area">
+    <p class="subtitle">Crea y asigna rutinas personalizadas</p>
+
+    <div class="toolbar">
+      <input class="search-input" type="text" placeholder="Buscar rutinas..." [(ngModel)]="terminoBusqueda"/>
+    </div>
+
+    <section class="grid">
+      <article *ngFor="let r of rutinasFiltradas" class="card">
+        <div class="card-header">
+          <h2 class="card-title">{{ r.titulo }}</h2>
+          <span class="status" [class.activa]="r.estado==='Activa'" [class.completada]="r.estado==='Completada'" [class.pausada]="r.estado==='Pausada'">{{ r.estado }}</span>
+        </div>
+        <p class="muted">Cliente: <strong>{{ r.cliente }}</strong></p>
+
+        <div class="meta">
+          <div>
+            <div class="label">Entrenador</div>
+            <div class="value">{{ r.entrenador }}</div>
+          </div>
+          <div>
+            <div class="label">Objetivo</div>
+            <div class="value">{{ r.objetivo }}</div>
+          </div>
+          <div>
+            <div class="label">Días/semana</div>
+            <div class="value">{{ r.diasPorSemana }} días</div>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn btn-outline" (click)="editar(r)">
+            <span class="icon">✏️</span>
+            Editar
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Modal Crear Rutina -->
+  <div class="modal-overlay" *ngIf="mostrarModalRutina" (click)="cerrarModalRutina()">
+    <div class="modal-content wide" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Crear Nueva Rutina</h2>
+        <button class="close-button" (click)="cerrarModalRutina()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nombre de la Rutina *</label>
+            <input type="text" [(ngModel)]="nombreRutina" placeholder="Ej: Rutina de Hipertrofia"/>
+          </div>
+          <div class="form-group">
+            <label>Cliente *</label>
+            <select [(ngModel)]="clienteRutina">
+              <option value="" disabled selected>Seleccionar cliente</option>
+              <option *ngFor="let c of clientesDisponibles" [ngValue]="c.id_cliente ?? c.id">{{ c.nombre }} {{ c.apellido }}</option>
+            </select>
+            <div class="hint" *ngIf="clientesDisponibles.length===0">No hay clientes disponibles sin rutina. Crea inscripciones o asigna planes primero.</div>
+          </div>
+          <div class="form-group">
+            <label>Objetivo</label>
+            <input type="text" [(ngModel)]="objetivoRutina" placeholder="Ej: Hipertrofia"/>
+          </div>
+          
+          <div class="form-group span-2">
+            <label>Días por Semana</label>
+            <select [(ngModel)]="diasPorSemanaSeleccionados" (change)="onChangeDias()">
+              <option *ngFor="let d of diasOptions" [ngValue]="d">{{ d }} días</option>
+            </select>
+          </div>
+        </div>
+
+        <h3 class="dia-title">Día {{ diaActual }} de {{ diasPorSemanaSeleccionados }}</h3>
+
+        <div class="day-actions">
+          <button class="btn btn-outline" (click)="diaAnterior()" [disabled]="diaActual===1">Día Anterior</button>
+          <button class="btn btn-primary" (click)="siguienteDia()" [disabled]="diaActual===diasPorSemanaSeleccionados">Siguiente Día</button>
+          <button class="btn btn-dark" (click)="abrirModalEjercicio()">+ Agregar Ejercicio</button>
+        </div>
+
+        <div class="ejercicios-card">
+          <h4>Ejercicios del Día {{ diaActual }}</h4>
+          <div class="empty" *ngIf="!ejerciciosPorDia[diaActual-1] || ejerciciosPorDia[diaActual-1].length===0">
+            No hay ejercicios agregados. Haz clic en "Agregar Ejercicio" para comenzar.
+          </div>
+          <ul class="ejercicios-list" *ngIf="ejerciciosPorDia[diaActual-1] && ejerciciosPorDia[diaActual-1].length">
+            <li *ngFor="let e of ejerciciosPorDia[diaActual-1]" class="ejercicio-item">
+              <div class="ejercicio-title">{{ e.tipo }}</div>
+              <div class="ejercicio-meta">Series: <strong>{{ e.series }}</strong> • Reps: <strong>{{ e.repeticiones }}</strong> • RIR: <strong>{{ e.rir }}</strong> • Descanso: <strong>{{ e.descanso }}s</strong></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-primary" (click)="crearRutina()">Crear Rutina</button>
+        <button class="btn" (click)="cerrarModalRutina()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Agregar Ejercicio -->
+  <div class="modal-overlay" *ngIf="mostrarModalEjercicio" (click)="cerrarModalEjercicio()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Agregar Ejercicio al Día {{ diaActual }}</h2>
+        <button class="close-button" (click)="cerrarModalEjercicio()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid small">
+          <div class="form-group span-2">
+            <label>Ejercicio *</label>
+            <select [(ngModel)]="ejercicioSeleccionado">
+              <option value="" disabled selected>Seleccionar ejercicio</option>
+              <option *ngFor="let e of ejerciciosBackend" [ngValue]="e.id_Ejercicio ?? e.id">{{ e.nombre || e.titulo }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Series *</label>
+            <input type="number" min="1" [(ngModel)]="series" placeholder="Ej: 4"/>
+          </div>
+          <div class="form-group">
+            <label>Repeticiones *</label>
+            <input type="text" [(ngModel)]="repeticiones" placeholder="Ej: 8-12"/>
+          </div>
+          <div class="form-group">
+            <label>RIR</label>
+            <input type="text" [(ngModel)]="rir" placeholder="Ej: 2"/>
+          </div>
+          <div class="form-group">
+            <label>Descanso (segundos) *</label>
+            <input type="number" min="0" [(ngModel)]="descanso" placeholder="Ej: 90"/>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" (click)="agregarEjercicio()" [disabled]="!ejercicioSeleccionado">Agregar</button>
+        <button class="btn" (click)="cerrarModalEjercicio()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>

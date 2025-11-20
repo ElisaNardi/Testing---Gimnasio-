@@ -1,0 +1,27 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <h2 class="menu-title">Menu</h2>
+      <ul class="menu-list">
+        <!-- Registrar Inscripcion removed from menu (available under Inscripciones) -->
+        <li><a class="menu-link link" routerLink="/menu-entrenador" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a></li>
+        <li><a class="menu-link link" routerLink="/inscripciones" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inscripciones</a></li>
+        <li><a class="menu-link link" routerLink="/personal" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Personal</a></li>
+        <li><a class="menu-link link" routerLink="/planes" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Planes</a></li>
+        <li><a class="menu-link link" routerLink="/estadisticas" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Estadísticas</a></li>
+        <li><a class="menu-link link" routerLink="/rutinas" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Rutinas</a></li>
+        <li><a class="menu-link link" routerLink="/ejercicios" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Ejercicios</a></li>
+      </ul>
+      <button class="logout-btn" (click)="logout()">Cerrar sesión</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="hero">
+      <div class="welcome-card">
+        <div class="welcome-badge">Bienvenido</div>
+        <h1 class="brand">INGYM</h1>
+      </div>
+    </div>
+  </main>
+</div>

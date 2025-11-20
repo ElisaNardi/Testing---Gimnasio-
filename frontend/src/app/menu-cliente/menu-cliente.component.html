@@ -1,0 +1,34 @@
+<div class="layout">
+  <!-- PANEL IZQUIERDO -->
+  <div class="sidebar">
+    <div class="sidebar-card">
+
+      <!-- PERFIL DEL CLIENTE -->
+      <div class="client-info">
+        <!-- Imagen del cliente -->
+       <img class="client-avatar" [src]="fotoCliente" alt="Foto del cliente" />
+       <!-- Nombre del cliente -->
+      <p class="client-name">{{ nombreCliente }}</p>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- BOTONES -->
+      <ul class="menu-list">
+        <li><a class="menu-link" routerLink="/menu-cliente">Inicio</a></li>
+        <li><a class="menu-link" (click)="irAMiPlan()">Mi plan</a></li>
+        <li><a class="menu-link" (click)="irAMiCuenta()">Mi cuenta</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PANEL DERECHO -->
+  <div class="content">
+    <div class="hero">
+      <div class="welcome-card">
+        <span class="welcome-badge">Bienvenido</span>
+        <h1 class="brand">INGYM</h1>
+      </div>
+    </div>
+  </div>
+</div>

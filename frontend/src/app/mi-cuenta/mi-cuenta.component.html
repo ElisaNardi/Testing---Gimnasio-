@@ -1,0 +1,68 @@
+<!--
+  Componente "Mi cuenta" ajustado para coincidir con la segunda imagen:
+  - Barra verde delgada arriba con el título "Cuenta"
+  - Bloque de "PRÓXIMO PAGO" debajo, con fondo claro
+  - Etiqueta verde "Historial de cuenta:" y tabla con fondo blanco
+  - Contenedor centrado y ancho fijo para mantener proporciones
+-->
+
+<!-- Barra verde superior, mínima altura, solo el título "Cuenta" -->
+<header class="cuenta-barra-verde">
+  <!-- El título debe decir "Cuenta" según la referencia -->
+  <h1>Cuenta</h1>
+</header>
+
+<!-- Contenedor centrado para el contenido, controla el ancho y separa del fondo -->
+<div class="cuenta-contenedor">
+  <!-- Bloque de Próximo pago -->
+  <section class="cuenta-pago">
+    <!-- Título del bloque (no dentro del verde) -->
+    <h2>PRÓXIMO PAGO</h2>
+
+    <!-- Detalle del próximo pago -->
+    <div class="cuenta-info">
+      <!-- Bloque PRÓXIMO PAGO centrado con ícono -->
+  <section class="cuenta-pago">
+    <div class="pago-header">
+      <span class="icono-alarma">🔔</span>
+      <h2>PRÓXIMO PAGO</h2>
+    </div>
+    <div class="cuenta-info">
+      <p><strong>Plan:</strong> {{ cuenta.plan }}</p>
+      <p><strong>Vence:</strong> {{ cuenta.fecha_vencimiento }}</p>
+      <p><strong>Monto:</strong> ${{ cuenta.monto | number:'1.0-0' }}</p>
+    </div>
+  </section>
+
+  <!-- Etiqueta verde "Historial de cuenta:" como en la referencia -->
+  <div class="historial-etiqueta">
+    <span>Historial de cuenta:</span>
+  </div>
+
+  <!-- Tabla del historial -->
+  <section class="cuenta-historial">
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha vencimiento factura</th>
+          <th>Estado</th>
+          <th>Método de pago</th>
+          <th>Fecha de pago</th>
+          <th>Monto</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- Recorremos filas del historial. Asignamos clases por estado para estilos (rojo/verde) -->
+        <tr *ngFor="let pago of historial" [ngClass]="{'estado-deuda': pago.estado === 'En deuda', 'estado-pagada': pago.estado === 'Pagada'}">
+          <td>{{ pago.fecha_vencimiento }}</td>
+          <td>{{ pago.estado }}</td>
+          <!-- Si no hay método/fecha, mostramos guion para consistencia visual -->
+          <td>{{ pago.metodo_pago || '-' }}</td>
+          <td>{{ pago.fecha_pago || '-' }}</td>
+          <td>${{ pago.monto | number: '1.0-0' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

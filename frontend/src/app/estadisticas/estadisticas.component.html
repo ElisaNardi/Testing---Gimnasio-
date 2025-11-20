@@ -1,0 +1,53 @@
+<div class="page-container">
+  <div class="sidebar-overlay" *ngIf="mostrarSidebar" (click)="toggleSidebar()"></div>
+  <app-drawer [isOpen]="mostrarSidebar" (toggle)="toggleSidebar()" (logout)="logout()"></app-drawer>
+
+  <header class="app-header">
+    <div class="menu-icon" (click)="toggleSidebar()">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+    <h1 class="main-title">Estadísticas</h1>
+  </header>
+
+  <main class="content-area">
+    <div class="stats-wrapper">
+      <div class="header">
+        <div>
+          <h1>Estadísticas</h1>
+          <p>Análisis del rendimiento del gimnasio</p>
+        </div>
+        <button class="btn-report" (click)="generarReporteIngresos()">
+          Generar reporte de ingresos
+        </button>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Ingresos por Mes</h2>
+          <div class="chart-container">
+            <canvas #ingresosMesCanvas aria-label="Ingresos por Mes"></canvas>
+            <div class="empty-overlay" [class.hidden]="ingresosMes.length > 0">No hay datos de ingresos</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Distribución de Planes</h2>
+          <div class="chart-container">
+            <canvas #distribPlanesCanvas aria-label="Distribución de Planes"></canvas>
+            <div class="empty-overlay" [class.hidden]="distribPlanes.length > 0">No hay datos de distribución de planes</div>
+          </div>
+        </section>
+
+        <section class="card wide">
+          <h2>Clientes: activos, en deuda e inactivos</h2>
+          <div class="chart-container">
+            <canvas #clientesEstadoCanvas aria-label="Estados de Clientes"></canvas>
+            <div class="empty-overlay" [class.hidden]="clientesEstado.length > 0">No hay datos de clientes por estado</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>

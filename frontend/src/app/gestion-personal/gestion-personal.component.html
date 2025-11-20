@@ -1,0 +1,98 @@
+<div class="page-container">
+  <!-- Overlay -->
+  <div class="sidebar-overlay" *ngIf="mostrarSidebar" (click)="toggleSidebar()"></div>
+  <!-- Sidebar -->
+  <app-drawer [isOpen]="mostrarSidebar" (toggle)="toggleSidebar()" (logout)="logout()"></app-drawer>
+
+  <header class="app-header">
+    <div class="menu-icon" (click)="toggleSidebar()">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+    <h1 class="main-title">Gestión de Personal</h1>
+    <div class="header-actions">
+      <a class="new-btn" (click)="abrirModal()"><span class="plus">+</span> Nuevo Entrenador</a>
+    </div>
+  </header>
+
+  <main class="content-area">
+
+    <div class="search-row">
+      <input type="text" placeholder="Buscar entrenadores..." [(ngModel)]="termino" (input)="buscar()">
+    </div>
+
+    <section class="list-card">
+      <h2>Lista de Entrenadores</h2>
+      <div class="table-responsive">
+        <table class="person-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Especialidad</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let e of filtrados">
+              <td>{{ e.nombre }}</td>
+              <td>{{ e.email }}</td>
+              <td>{{ e.especialidad }}</td>
+              <td><span class="pill" [class.active]="e.estado==='Activo'">{{ e.estado }}</span></td>
+              <td class="actions">
+                <button class="icon edit" title="Editar"><i class="fa-solid fa-pen-to-square"></i></button>
+                <button class="icon del" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+    <!-- Modal Nuevo Entrenador -->
+    <div class="modal-overlay" *ngIf="mostrarModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Nuevo Entrenador</h3>
+          <button class="close" (click)="cerrarModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="row-grid">
+            <div class="col">
+              <label>Nombre</label>
+              <input [(ngModel)]="nuevo.nombre" />
+            </div>
+            <div class="col">
+              <label>Apellido</label>
+              <input [(ngModel)]="nuevo.apellido" />
+            </div>
+          </div>
+          <div class="row-grid">
+            <div class="col">
+              <label>DNI</label>
+              <input [(ngModel)]="nuevo.dni" />
+            </div>
+            <div class="col">
+              <label>Teléfono</label>
+              <input [(ngModel)]="nuevo.telefono" />
+            </div>
+          </div>
+          <div class="row">
+            <label>Dirección</label>
+            <input [(ngModel)]="nuevo.direccion" />
+          </div>
+          <div class="row">
+            <label>Correo</label>
+            <input type="email" [(ngModel)]="nuevo.correo" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="secondary" (click)="cerrarModal()">Cancelar</button>
+          <button class="primary" (click)="submitNuevoEntrenador()">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

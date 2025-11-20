@@ -1,0 +1,78 @@
+/* Layout general */
+.login-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: transparent; /* El fondo global se define en styles.css */
+}
+
+/* Tarjeta */
+.card {
+  width: min(520px, 92vw);
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 32px 28px 28px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.title {
+  margin: 0 0 16px 0;
+  text-align: center;
+  color: #10842f; /* verde tipo Google */
+  font-weight: 800;
+  font-size: 32px;
+}
+
+label {
+  display: block;
+  margin: 12px 6px 8px;
+  color: #333;
+  font-weight: 600;
+}
+
+.input-pill {
+  background: #ffffff;
+  border: 2px solid rgba(0,0,0,0.15);
+  padding: 8px 14px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+}
+
+.input-pill input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 16px;
+  background: transparent;
+}
+
+.btn-pill {
+  margin-top: 22px;
+  width: 100%;
+  border: 2px solid rgba(0,0,0,0.15);
+  background: linear-gradient(180deg, #a6dba6, #9ed69e);
+  color: #1e3d1e;
+  font-weight: 800;
+  font-size: 18px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.05s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-pill:hover {
+  filter: brightness(0.98);
+  box-shadow: 0 6px 16px rgba(52, 168, 83, 0.35);
+}
+
+.btn-pill:active {
+  transform: translateY(1px);
+}
+
+.btn-pill:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

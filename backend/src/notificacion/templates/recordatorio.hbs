@@ -1,0 +1,6 @@
+<h2>Hola {{nombre}} 👋</h2>
+<p>Te recordamos que tu inscripción al plan <strong>{{plan}}</strong> vence en <strong>{{diasRestantes}} {{diasRestantesPlural}}</strong> (<em>{{fechaVencimientoFormatted}}</em>).</p>
+{{#if monto}}
+<p>Monto a pagar: <strong>${{monto}}</strong></p>
+{{/if}}
+<p>Si ya realizaste el pago, ignora este mensaje. Gracias por confiar en nosotros.</p>

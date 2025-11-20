@@ -1,0 +1,87 @@
+<div class="page-container">
+  <!-- Overlay -->
+  <div class="sidebar-overlay" *ngIf="mostrarSidebar" (click)="toggleSidebar()"></div>
+  <!-- Sidebar -->
+    <app-drawer [isOpen]="mostrarSidebar" (toggle)="toggleSidebar()" (logout)="logout()"></app-drawer>
+  <div *ngIf="mensajeExito" class="mensaje-exito">
+    {{ mensajeExito }}
+  </div>
+    <header class="app-header">
+        <div class="menu-icon" (click)="toggleSidebar()">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+                <h1 class="main-title">Inscripciones</h1>
+                <div class="header-actions">
+                    <a class="new-btn" routerLink="/registrar-inscripcion"><span class="plus">+</span> Nueva Inscripción</a>
+                </div>
+    </header>
+
+        <main class="content-area">
+                <h2 class="section-title">Lista de Inscripciones</h2>
+                <hr class="section-divider">
+
+        <div class="search-container">
+          <input type="text" placeholder="Buscar por cliente..." [(ngModel)]="terminoBusqueda" (input)="buscar()">
+        </div>
+
+                <!-- Sorting is controlled by clicking the Nº header -->
+
+        <div class="table-responsive">
+            <table class="inscriptions-table">
+                <thead>
+                                        <tr>
+                                                <th class="sortable" (click)="cycleSort()" role="button" tabindex="0" [attr.aria-sort]="sortDirection || undefined">
+                                                    Nº
+                                                    <span class="sort-icon">{{ sortDirection === 'asc' ? '▲' : (sortDirection === 'desc' ? '▼' : '⇵') }}</span>
+                                                </th>
+                        <th class="header-name">Nombre</th>
+                        <th class="header-estado">Estado</th>
+                        <th class="header-acciones">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let inscripcion of inscripcionesFiltradas">
+                        <td>{{ inscripcion.numero }}</td>
+                        <td>{{ inscripcion.nombre }}</td>
+                        <td>{{ inscripcion.estado }}</td>
+                        <td class="action-buttons">
+                            <div class="action-item">
+                                <button class="icon-button delete-button" title="Eliminar" (click)="abrirModalConfirmacion(inscripcion)">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                                <div class="action-label">Eliminar</div>
+                            </div>
+                            <div class="action-item">
+                                <button class="icon-button cobro-button" title="Cobro" (click)="abrirModalCobro(inscripcion)">
+                                    <i class="fa-solid fa-dollar-sign"></i>
+                                </button>
+                                <div class="action-label">Cobro</div>
+                            </div>
+                            <div class="action-item">
+                                <button class="icon-button edit-button" title="Editar">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </button>
+                                <div class="action-label">Editar</div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+<app-registrar-cobro 
+  *ngIf="mostrarModalCobro" 
+  [inscripcion]="inscripcionSeleccionada" 
+  (close)="cerrarModalCobro()">
+</app-registrar-cobro>
+
+<app-confirmacion-modal 
+  *ngIf="mostrarModalConfirmacion" 
+  [mensaje]="mensajeConfirmacion" 
+  (confirmado)="manejarConfirmacion($event)">
+</app-confirmacion-modal>
+
+</div>

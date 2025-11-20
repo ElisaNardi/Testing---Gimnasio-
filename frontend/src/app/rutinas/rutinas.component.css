@@ -1,0 +1,109 @@
+/* Contenedor y encabezado con esquema verde consistente */
+.page-container {
+  background-color: #f8f5f0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* Sidebar Drawer */
+.side-drawer { position: fixed; top: 0; left: -260px; width: 260px; height: 100vh; background: #f8f5f0; border-right: 1px solid #e0dbd6; box-shadow: 4px 0 18px rgba(0,0,0,0.08); padding: 18px 16px; transition: left .25s ease; z-index: 1100; }
+.side-drawer.open { left: 0; }
+.sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 1000; }
+.drawer-title { margin: 6px 4px 12px; font-size: 22px; font-weight: 800; }
+.drawer-list { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
+.drawer-list a { display: block; background: #fff; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: #1f1f1f; font-weight: 700; box-shadow: 0 2px 0 rgba(0,0,0,0.12); border: 2px solid #fff; }
+.drawer-list a:hover { background: #f7f7f7; }
+.logout-btn { width: 100%; background: #1f1f1f; color: #fff; border: 0; padding: 10px 12px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+
+.app-header {
+  background-color: #4CAF50; /* Verde principal */
+  color: white;
+  padding: 12px 20px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 3px solid #388E3C; /* Verde oscuro */
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.menu-icon { display: flex; flex-direction: column; gap: 4px; width: 28px; }
+.menu-icon .bar { height: 3px; background: #fff; border-radius: 2px; }
+.main-title { margin: 0; font-size: 1.6em; font-weight: 800; justify-self: center; text-align: center; }
+.header-actions { justify-self: end; }
+
+/* Botones */
+.btn { border: none; border-radius: 8px; padding: 10px 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.btn-primary { background: #2e7d32; color: #fff; box-shadow: 0 2px 0 rgba(0,0,0,0.12); }
+.btn-primary:hover { background: #256628; }
+.btn-outline { background: #fff; color: #2e7d32; border: 2px solid #cce6cc; }
+.btn-outline:hover { background: #f3fbf3; }
+.btn-dark { background: #1f1f1f; color: #fff; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.plus { font-size: 18px; line-height: 0; }
+
+/* Área de contenido */
+.content-area { background: #fff; margin: 24px 40px; padding: 24px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+.subtitle { margin: 0 0 16px; color: #2f3a2f; opacity: .8; }
+
+.toolbar { margin-bottom: 16px; }
+.search-input { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid #d0d5d0; outline: none; }
+.search-input:focus { border-color: #4CAF50; box-shadow: 0 0 0 3px rgba(76,175,80,.15); }
+
+/* Grilla de tarjetas */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; }
+
+.card { background: #ffffff; border: 1px solid #e6e6e6; border-radius: 12px; padding: 18px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+.card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.card-title { margin: 0; font-size: 20px; font-weight: 800; color: #1d211d; }
+.muted { margin: 0 0 8px; color: #6a6f6a; }
+
+.meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 10px 0 16px; }
+.label { font-size: 12px; color: #6a6f6a; }
+.value { font-weight: 700; color: #1d211d; }
+
+/* Estado */
+.status { background: #e7f5e7; color: #256628; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800; border: 1px solid #cfe8cf; }
+.status.completada { background: #eef1f5; color: #44505f; border-color: #dae0e8; }
+.status.pausada { background: #fff5e6; color: #8a5a00; border-color: #ffe1b3; }
+
+/* Acciones */
+.card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.icon { font-size: 14px; }
+
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal-content { background: #fff; width: 640px; max-width: 92vw; border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.25); overflow: hidden; }
+.modal-content.wide { width: 860px; max-width: 95vw; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #e9ecef; }
+.modal-header h2 { margin: 0; font-size: 20px; }
+.close-button { background: transparent; border: 0; font-size: 22px; cursor: pointer; }
+.modal-body { padding: 16px 20px; }
+.modal-footer { padding: 14px 20px; display: flex; gap: 10px; justify-content: flex-end; border-top: 1px solid #e9ecef; }
+
+/* Formularios */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-grid.small { grid-template-columns: 1fr 1fr; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-weight: 700; font-size: 13px; color: #2f3a2f; }
+.form-group input, .form-group select { padding: 10px 12px; border: 1px solid #d0d5d0; border-radius: 8px; }
+.form-group input:focus, .form-group select:focus { outline: none; border-color: #4CAF50; box-shadow: 0 0 0 3px rgba(76,175,80,.12); }
+.form-group.span-2 { grid-column: span 2; }
+
+.dia-title { margin: 14px 0 10px; font-size: 18px; font-weight: 800; }
+.day-actions { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+
+.ejercicios-card { border: 1px solid #e6e6e6; border-radius: 12px; padding: 16px; background: #fff; }
+.ejercicios-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ejercicio-item { border: 1px solid #e9ecef; border-radius: 10px; padding: 10px 12px; background: #fafdfa; }
+.ejercicio-title { font-weight: 800; color: #1d211d; }
+.ejercicio-meta { color: #4b514b; font-size: 13px; }
+.empty { color: #7a7f7a; font-style: italic; }
+
+@media (max-width: 900px) {
+  .meta { grid-template-columns: repeat(2, 1fr); }
+  .form-grid { grid-template-columns: 1fr; }
+}

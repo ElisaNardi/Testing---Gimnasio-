@@ -1,0 +1,47 @@
+<div class="modal-overlay" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Registrar Pago</h2>
+      <button class="close-button" (click)="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div *ngIf="!pagoExitoso">
+        <form [formGroup]="pagoForm" (ngSubmit)="confirmarPago()">
+          <!-- Form fields here -->
+          <div class="form-group">
+            <label for="cliente">Cliente</label>
+            <input id="cliente" type="text" formControlName="cliente">
+          </div>
+          <div class="form-group">
+            <label for="plan">Plan</label>
+            <input id="plan" type="text" formControlName="plan">
+          </div>
+          <div class="form-group">
+            <label for="monto">Monto</label>
+            <input id="monto" type="text" formControlName="monto">
+          </div>
+          <div class="form-group">
+            <label for="fechaPago">Fecha de Pago</label>
+            <input id="fechaPago" type="date" formControlName="fechaPago">
+          </div>
+          <div class="form-group">
+            <label for="metodoPago">Método de Pago</label>
+            <select id="metodoPago" formControlName="metodoPago">
+              <option>Efectivo</option>
+              <option>Transferencia</option>
+              <option>Debito</option>
+            </select>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn-confirmar" [disabled]="pagoForm.invalid">Confirmar Pago</button>
+          </div>
+        </form>
+      </div>
+      <div *ngIf="pagoExitoso" class="success-view">
+        <h3>¡Registro de cobro exitoso!</h3>
+        <p>El pago ha sido procesado correctamente.</p>
+        <button class="btn-descargar" (click)="descargarRecibo()">Descargar Recibo</button>
+      </div>
+    </div>
+  </div>
+</div>

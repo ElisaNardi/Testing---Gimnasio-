@@ -1,0 +1,89 @@
+<div class="page-container">
+  <app-drawer [isOpen]="mostrarSidebar" (toggle)="toggleSidebar()" (logout)="logout()"></app-drawer>
+
+  <header class="app-header">
+    <div class="menu-icon" (click)="toggleSidebar()">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+    <div class="title-wrapper">
+      <h1 class="main-title">Gestión de Ejercicios</h1>
+      <p class="subtitle">Biblioteca de ejercicios del gimnasio</p>
+    </div>
+    <div class="header-actions">
+      <a class="new-btn" (click)="abrirNuevoEjercicio()"><span class="plus">+</span> Nuevo Ejercicio</a>
+    </div>
+  </header>
+
+  <main class="content-area">
+    <div class="toolbar-row">
+      <input class="search-input" type="text" placeholder="Buscar ejercicios..." [(ngModel)]="termino" />
+      <select class="filter-select nice-select" [(ngModel)]="filtro">
+        <option value="Todas">Todas</option>
+        <option value="Piernas">Piernas</option>
+        <option value="Pecho">Pecho</option>
+        <option value="Espalda">Espalda</option>
+        <option value="Hombros">Hombros</option>
+        <option value="Brazos">Brazos</option>
+        <option value="Core">Core</option>
+        <option value="Full Body">Full Body</option>
+      </select>
+    </div>
+
+    <section class="cards-grid">
+      <article *ngFor="let e of ejerciciosFiltrados" class="exercise-card">
+        <div class="card-header">
+          <h3 class="exercise-title">{{ e.titulo }}</h3>
+        </div>
+        <p class="group">{{ e.grupo }}</p>
+
+        <!-- removed image/video placeholder as requested -->
+
+        <div class="card-body">
+          <div class="label">Músculos principales:</div>
+          <div class="muscles">{{ e.musculos.join(', ') }}</div>
+          <p class="desc">{{ e.descripcion }}</p>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn btn-outline">✏️ Editar</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Simple modal stub for Nuevo Ejercicio -->
+  <div class="modal-overlay" *ngIf="mostrarModal" (click)="cerrarModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Nuevo Ejercicio</h3>
+        <button class="close" (click)="cerrarModal()">✕</button>
+      </div>
+      <div class="modal-body">
+            <div class="row-grid">
+              <div class="col"><label>Nombre del Ejercicio</label><input [(ngModel)]="nuevoEjercicio.titulo" /></div>
+              <div class="col"><label>Tipo de Ejercicio</label>
+                <select class="nice-select" [(ngModel)]="nuevoEjercicio.id_tipo_ejercicio">
+                  <option value="">-- Seleccioná --</option>
+                  <option *ngFor="let t of tipos" [value]="t.id_tipo_ejercicio">{{ t.nombre }}</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <label>Músculos Principales</label>
+              <input placeholder="Ej: Cuádriceps, Glúteos" [(ngModel)]="nuevoEjercicio.musculos" />
+            </div>
+            <div class="row">
+              <label>Link de video (opcional)</label>
+              <input placeholder="https://..." [(ngModel)]="nuevoEjercicio.linkVideo" />
+            </div>
+            <div class="row"><label>Descripción</label><textarea rows="4" [(ngModel)]="nuevoEjercicio.descripcion"></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="secondary" (click)="cerrarModal()">Cancelar</button>
+        <button class="create-btn" (click)="crearEjercicio()">Crear Ejercicio</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,98 @@
+/*
+  Objetivo visual:
+  - La barra verde superior debe ser delgada y no invadir el contenido
+  - El contenido principal debe estar centrado y con un max-width (como una tarjeta)
+  - "PRÓXIMO PAGO" y la tabla con fondos claros y separación
+  - Etiqueta verde "Historial de cuenta:" como una píldora
+*/
+
+/* Barra verde con título más grande */
+.cuenta-barra-verde {
+  background-color: #2f7747;
+  color: white;
+  padding: 10px 0;
+  text-align: center;
+}
+.cuenta-barra-verde h1 {
+  font-size: 32px; /* Más grande */
+  margin: 0;
+  font-weight: bold;
+}
+
+/* Contenedor centrado */
+.cuenta-contenedor {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* Bloque PRÓXIMO PAGO con ícono centrado */
+.cuenta-pago {
+  background-color: #f7f7f7;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  text-align: center;
+}
+.pago-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.pago-header h2 {
+  font-size: 20px;
+  color: #2f7747;
+  margin: 0;
+}
+.icono-alarma {
+  font-size: 22px;
+}
+
+/* Detalles del pago */
+.cuenta-info p {
+  font-size: 16px;
+  margin: 4px 0;
+}
+
+/* Etiqueta verde */
+.historial-etiqueta {
+  display: inline-block;
+  background-color: #2f7747;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 20px;
+  margin: 16px 0 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Tabla */
+.cuenta-historial {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #e6e6e6;
+}
+th {
+  background-color: #eee6de;
+  font-weight: 600;
+  font-size: 14px;
+}
+.estado-deuda td:nth-child(2) {
+  color: #c0392b;
+  font-weight: 600;
+}
+.estado-pagada td:nth-child(2) {
+  color: #2f7747;
+  font-weight: 600;
+}

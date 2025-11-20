@@ -1,0 +1,173 @@
+/* ===============================
+   Layout general
+   =============================== */
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  padding: 24px;
+  background: linear-gradient(180deg, #0f6b2b, #0b5a24);
+  min-height: calc(100vh - 0px);
+}
+
+/* ===============================
+   Sidebar (Panel izquierdo)
+   =============================== */
+.sidebar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Tarjeta del menú */
+.sidebar-card {
+  width: 100%;
+  height: calc(100vh - 48px);
+  max-height: 780px;
+  background: #fff3e9;
+  border-radius: 18px;
+  border: 1px solid #d9d4cf;
+  padding: 24px 0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Título del menú */
+.menu-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #131515;
+  margin: 8px 24px 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e0dbd6;
+}
+
+/* Lista de opciones */
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Botones/links del menú */
+.menu-link {
+  width: 100%;
+  text-align: left;
+  background: white;
+  border: 2px solid #ffffff;
+  color: #1f1f1f;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: block;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+  font-weight: 700;
+}
+
+.menu-link:hover {
+  background: #f7f7f7;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* ===============================
+   Panel derecho (Contenido)
+   =============================== */
+.content {
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e6e6e6;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+/* Imagen de fondo + tarjeta centrada */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 48px);
+  max-height: 780px;
+  /* Imagen del cliente (mantiene la tuya) */
+  background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  display: grid;
+  place-items: center;
+}
+
+/* Tarjeta blanca del medio (Bienvenido) */
+.welcome-card {
+  background: white;
+  border-radius: 28px;
+  padding: 40px 56px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+
+/* Etiqueta verde “Bienvenido” */
+.welcome-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #e9ffea;
+  color: #2ecc71;
+  font-weight: 800;
+  margin-bottom: 8px;
+  border: 3px solid #a9f0b5;
+}
+
+/* Texto “INGYM” */
+.brand {
+  margin: 0;
+  font-size: 72px;
+  letter-spacing: 2px;
+}
+
+/* Subtítulo */
+.subtitle {
+  margin-top: 10px;
+  font-weight: 600;
+  color: #444;
+}
+
+/* ===============================
+   Perfil del cliente en el menú
+   =============================== */
+
+/* Contenedor general */
+.client-info {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 24px 12px;
+  gap: 12px;
+}
+
+/* Imagen de perfil circular */
+.client-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 3px solid #b67aff; /* Borde lila como en tu ejemplo */
+  object-fit: cover;
+  background-color: #f0f0f0;
+}
+
+/* Nombre del cliente */
+.client-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: #131515;
+  margin: 0;
+}
+
+/* Línea separadora debajo del perfil */
+.divider {
+  width: 100%;
+  border: none;
+  border-top: 1px solid #e0dbd6;
+  margin: 10px 0 18px;
+}

@@ -1,0 +1,14 @@
+<div class="sidebar-overlay" *ngIf="isOpen" (click)="toggle.emit()"></div>
+<aside class="side-drawer" [class.open]="isOpen">
+  <h2 class="drawer-title">Menu</h2>
+  <ul class="drawer-list">
+    <li><a routerLink="/menu-entrenador" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="onLinkClick()">Inicio</a></li>
+    <li><a routerLink="/inscripciones" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="onLinkClick()">Inscripciones</a></li>
+    <li><a routerLink="/personal" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="onLinkClick()">Personal</a></li>
+    <li><a routerLink="/planes" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="onLinkClick()">Planes</a></li>
+    <li><a routerLink="/estadisticas" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="onLinkClick()">Estadísticas</a></li>
+    <li><a routerLink="/rutinas" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="onLinkClick()">Rutinas</a></li>
+    <li><a routerLink="/ejercicios" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="onLinkClick()">Ejercicios</a></li>
+  </ul>
+  <button class="logout-btn" (click)="onLogoutClick()">Cerrar sesión</button>
+</aside>

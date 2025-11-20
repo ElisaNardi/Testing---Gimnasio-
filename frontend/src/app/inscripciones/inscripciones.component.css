@@ -1,0 +1,228 @@
+/* Estilos generales del contenedor de la página */
+.page-container {
+    background-color: #f8f5f0; /* Fondo general de la página, un color crema claro */
+    min-height: 100vh; /* Asegura que ocupe al menos la altura completa de la ventana */
+    font-family: Arial, sans-serif; /* Fuente general */
+}
+
+/* Sidebar Drawer */
+.side-drawer {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100vh;
+    background: #f8f5f0;
+    border-right: 1px solid #e0dbd6;
+    box-shadow: 4px 0 18px rgba(0,0,0,0.08);
+    padding: 18px 16px;
+    transition: left .25s ease;
+    z-index: 1100;
+}
+.side-drawer.open { left: 0; }
+.sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 1000; }
+.drawer-title { margin: 6px 4px 12px; font-size: 22px; font-weight: 800; }
+.drawer-list { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
+.drawer-list a { display: block; background: #fff; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: #1f1f1f; font-weight: 700; box-shadow: 0 2px 0 rgba(0,0,0,0.12); border: 2px solid #fff; }
+.drawer-list a:hover { background: #f7f7f7; }
+.logout-btn { width: 100%; background: #1f1f1f; color: #fff; border: 0; padding: 10px 12px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+
+/* Encabezado de la aplicación (barra superior verde) */
+.app-header {
+    background-color: #4CAF50; /* Verde */
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Alinea los elementos a la izquierda */
+    border-bottom: 3px solid #388E3C; /* Borde inferior más oscuro */
+    position: relative; /* Para el borde redondeado inferior */
+    border-bottom-left-radius: 15px; /* Bordes redondeados inferiores */
+    border-bottom-right-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+    height: 60px; /* Altura fija del encabezado */
+}
+
+.main-title {
+    margin: 0 auto; /* Centra el título principal */
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+/* Botón estilo 'Nueva Rutina' en la esquina superior derecha */
+.header-actions { position: absolute; right: 18px; top: 12px; }
+.new-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #2F9B4A;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 4px 8px rgba(47,155,74,0.18);
+}
+.new-btn .plus {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:22px; height:22px; border-radius:5px; background: rgba(255,255,255,0.12);
+  font-size:18px; font-weight:900; color:#fff;
+}
+.new-btn:hover { transform: translateY(-1px); }
+
+/* Icono de menú hamburguesa */
+.menu-icon {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    margin-right: 20px; /* Espacio a la derecha del icono */
+}
+
+.menu-icon .bar {
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    border-radius: 2px;
+}
+
+/* Contenido principal, área de la tabla */
+.content-area {
+    background-color: #ffffff; /* Fondo blanco para el contenido */
+    margin: 30px 50px; /* Margen superior/inferior y lateral */
+    padding: 30px;
+    border-radius: 10px; /* Bordes redondeados */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); /* Sombra más pronunciada */
+}
+
+.section-title {
+    font-size: 1.6em;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.section-divider {
+    border: 0;
+    height: 1px;
+    background: #eee; /* Línea divisoria sutil */
+    margin-bottom: 25px;
+}
+
+.search-container {
+  margin-bottom: 20px;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+/* Contenedor de la tabla para scroll horizontal en pantallas pequeñas */
+.table-responsive {
+    max-height: 400px; /* Ajusta esta altura según tus necesidades */
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Estilos de la tabla */
+.inscriptions-table {
+    width: 100%;
+    border-collapse: separate; /* Permite border-spacing y border-radius */
+    border-spacing: 0;
+    text-align: left;
+    margin-top: 20px;
+}
+
+.inscriptions-table th,
+.inscriptions-table td {
+    padding: 12px 15px;
+    vertical-align: middle; /* Centra verticalmente el contenido */
+    border-bottom: 1px solid #e0e0e0; /* Línea divisoria para filas */
+}
+
+.inscriptions-table thead th {
+    background-color: #4CAF50; /* Fondo verde para los encabezados de columna */
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 0.05em;
+    position: sticky;
+    top: 0; /* Para que los encabezados se queden fijos al hacer scroll */
+}
+
+.inscriptions-table thead th.sortable { cursor: pointer; user-select: none; display: flex; align-items: center; gap: 8px; }
+.inscriptions-table thead th.sortable .sort-icon { font-size: 0.9em; opacity: 0.95; margin-left: 6px; }
+.inscriptions-table thead th.sortable:hover { background-color: #45a049; }
+
+/* Bordes redondeados para los encabezados de tabla */
+.inscriptions-table thead tr th:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px; /* Bordes redondeados para la primera celda */
+}
+.inscriptions-table thead tr th:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px; /* Bordes redondeados para la última celda */
+}
+
+/* === Acciones: botones con etiquetas debajo === */
+.action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 56px; /* separación amplia entre botones */
+  padding: 10px 0;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px; /* ayuda a mantener separación uniforme */
+}
+
+.icon-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.icon-button i {
+  font-size: 34px; /* tamaño del ícono */
+  color: #2F9156; /* verde del tema */
+}
+
+.icon-button:hover i {
+  color: #237245;
+}
+
+.action-label {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #2b2b2b;
+}
+
+/* Centrar el encabezado 'Acciones' sobre los botones */
+th.header-acciones {
+   text-align: center !important;
+}
+
+.mensaje-exito {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #4CAF50;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  z-index: 1100;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}

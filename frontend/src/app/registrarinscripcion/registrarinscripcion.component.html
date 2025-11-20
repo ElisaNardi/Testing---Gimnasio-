@@ -1,0 +1,98 @@
+<div class="page-container">
+  <!-- Overlay -->
+  <div class="sidebar-overlay" *ngIf="mostrarSidebar" (click)="toggleSidebar()"></div>
+  <!-- Sidebar -->
+  <aside class="side-drawer" [class.open]="mostrarSidebar">
+    <h2 class="drawer-title">Menu</h2>
+    <ul class="drawer-list">
+      <li><a routerLink="/menu-entrenador" (click)="toggleSidebar()">Inicio</a></li>
+      <li><a routerLink="/inscripciones" (click)="toggleSidebar()">Inscripciones</a></li>
+      <li><a routerLink="/personal" (click)="toggleSidebar()">Personal</a></li>
+      <li><a routerLink="/planes" (click)="toggleSidebar()">Planes</a></li>
+      <li><a routerLink="/estadisticas" (click)="toggleSidebar()">Estadísticas</a></li>
+      <li><a routerLink="/rutinas" (click)="toggleSidebar()">Rutinas</a></li>
+    </ul>
+    <button class="logout-btn" (click)="logout()">Cerrar sesión</button>
+  </aside>
+  <header class="app-header">
+    <div class="menu-icon" (click)="toggleSidebar()">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+    <h1 class="main-title">Registrar Inscripción</h1>
+  </header>
+
+  <main class="content-area">
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid">
+        <div class="left">
+          <div class="row">
+            <label>Nombre</label>
+            <input type="text" formControlName="nombre" placeholder="Nombre" />
+            <small class="error" *ngIf="f['nombre'].touched && f['nombre'].invalid">Ingresa un nombre válido</small>
+          </div>
+          <div class="row">
+            <label>Apellido</label>
+            <input type="text" formControlName="apellido" placeholder="Apellido" />
+            <small class="error" *ngIf="f['apellido'].touched && f['apellido'].invalid">Ingresa un apellido válido</small>
+          </div>
+          <div class="row">
+            <label>DNI</label>
+            <input type="text" formControlName="dni" placeholder="DNI" />
+            <small class="error" *ngIf="f['dni'].touched && f['dni'].invalid">Campo requerido</small>
+          </div>
+          <div class="row full">
+            <label>Dirección</label>
+            <input type="text" formControlName="direccion" placeholder="Dirección" />
+          </div>
+        </div>
+
+        <div class="middle">
+          <div class="row">
+            <label>Telefono</label>
+            <input type="text" formControlName="telefono" placeholder="Teléfono" />
+            <small class="error" *ngIf="f['telefono'].touched && f['telefono'].invalid">Campo requerido</small>
+          </div>
+          <div class="row">
+            <label>Correo</label>
+            <input type="email" formControlName="correo" placeholder="correo@ejemplo.com" />
+            <small class="error" *ngIf="f['correo'].touched && f['correo'].invalid">Correo inválido</small>
+          </div>
+          <div class="row">
+            <label>Fecha de nacimiento</label>
+            <input type="date" formControlName="fecha_nacimiento" />
+            <small class="error" *ngIf="f['fecha_nacimiento'].touched && f['fecha_nacimiento'].invalid">Debe ingresar fecha de nacimiento</small>
+          </div>
+          <div class="row">
+            <label>Estado Salud</label>
+            <input type="text" formControlName="estadoSalud" placeholder="Estado de salud" />
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="row">
+            <label>Seleccionar Plan de Suscripción</label>
+            <select formControlName="plan">
+              <option value="" disabled selected>Seleccione un plan</option>
+              <option *ngFor="let p of planesInscripcion" [value]="p.id_plan_inscripcion">{{ p.nombre }} - ${{ p.precio }}</option>
+            </select>
+            <small class="error" *ngIf="f['plan'].touched && f['plan'].invalid">Seleccione un plan</small>
+          </div>
+          <div class="row">
+            <label>Seleccionar Entrenador</label>
+            <select formControlName="entrenador">
+              <option value="" disabled selected>Seleccione un entrenador</option>
+              <option *ngFor="let t of profesores" [value]="t.id_profesor">{{ t.nombre }} {{ t.apellido }}</option>
+            </select>
+            <small class="error" *ngIf="f['entrenador'].touched && f['entrenador'].invalid">Seleccione un entrenador</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary">Registrar</button>
+      </div>
+    </form>
+  </main>
+</div>

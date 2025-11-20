@@ -1,0 +1,76 @@
+<div class="page-container">
+  <app-drawer [isOpen]="mostrarSidebar" (toggle)="toggleSidebar()" (logout)="logout()"></app-drawer>
+
+  <header class="app-header">
+    <div class="menu-icon" (click)="toggleSidebar()">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+    <div class="title-wrapper">
+      <h1 class="main-title">Gestión de Planes</h1>
+      <p class="subtitle">Administra los planes de suscripción</p>
+    </div>
+    <div class="header-actions">
+      <a class="new-btn" (click)="abrirNuevoPlanModal()"><span class="plus">+</span> Nuevo Plan</a>
+    </div>
+  </header>
+
+  <main class="content-area">
+    <section class="plans-grid">
+      <article *ngFor="let p of planes" class="plan-card">
+        <div class="card-top">
+          <h2 class="plan-name">{{ p.nombre }}</h2>
+          <span class="badge" *ngIf="p.activo">Activo</span>
+        </div>
+        <p class="duration">{{ p.duracion }}</p>
+        <div class="price">${{ p.precio.toFixed(2) }}</div>
+        <p class="muted small">por mes</p>
+
+        <p class="description">{{ p.descripcion }}</p>
+
+        <div class="benefits">
+          <div class="benefits-title">Beneficios:</div>
+          <ul>
+            <li *ngFor="let b of p.beneficios"><span class="check">✔︎</span> {{ b }}</li>
+          </ul>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn btn-outline" (click)="editar(p)">✏️ Editar</button>
+          <button class="btn btn-outline danger" (click)="eliminar(p)">🗑️ Eliminar</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Modal Nuevo Plan -->
+  <div class="modal-overlay" *ngIf="mostrarModal" (click)="cerrarModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Nuevo Plan</h3>
+        <button class="close" (click)="cerrarModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="row-grid">
+          <div class="col">
+            <label>Nombre del Plan</label>
+            <input [(ngModel)]="nuevoPlan.nombre" />
+          </div>
+          <div class="col">
+            <label>Precio</label>
+            <input type="number" [(ngModel)]="nuevoPlan.precio" />
+          </div>
+        </div>
+        <div class="row">
+          <label>Descripción</label>
+          <textarea rows="4" [(ngModel)]="nuevoPlan.descripcion" placeholder="Describe el plan..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="secondary" (click)="cerrarModal()" [disabled]="loading">Cancelar</button>
+        <button class="create-btn" (click)="crearPlan()" [disabled]="loading">{{ loading ? 'Creando...' : 'Crear Plan' }}</button>
+      </div>
+    </div>
+  </div>
+</div>

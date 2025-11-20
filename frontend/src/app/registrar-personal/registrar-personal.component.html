@@ -1,0 +1,45 @@
+<div class="page-container">
+  <header class="app-header">
+    <div class="menu-icon" (click)="toggleSidebar()">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+    <h1 class="main-title">Registrar Personal</h1>
+  </header>
+
+  <main class="content-area">
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid">
+        <div class="row">
+          <label>Nombre</label>
+          <input type="text" formControlName="nombre" />
+        </div>
+        <div class="row">
+          <label>Apellido</label>
+          <input type="text" formControlName="apellido" />
+        </div>
+        <div class="row">
+          <label>DNI</label>
+          <input type="text" formControlName="dni" />
+        </div>
+        <div class="row">
+          <label>Teléfono</label>
+          <input type="text" formControlName="telefono" />
+        </div>
+        <div class="row">
+          <label>Correo</label>
+          <input type="email" formControlName="correo" />
+        </div>
+        <div class="row">
+          <label>Especialidad</label>
+          <input type="text" formControlName="especialidad" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary">Registrar Profesor</button>
+      </div>
+    </form>
+  </main>
+</div>

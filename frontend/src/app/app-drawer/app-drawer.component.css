@@ -1,0 +1,33 @@
+.sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 1000; }
+.side-drawer { position: fixed; top: 0; left: -260px; width: 260px; height: 100vh; background: #f8f5f0; border-right: 1px solid #e0dbd6; box-shadow: 4px 0 18px rgba(0,0,0,0.08); padding: 18px 16px; transition: left .25s ease; z-index: 1100; }
+.side-drawer.open { left: 0; }
+.drawer-title { margin: 6px 4px 12px; font-size: 22px; font-weight: 800; }
+.drawer-list { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
+.drawer-list a { display: block; background: #fff; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: #1f1f1f; font-weight: 700; box-shadow: 0 2px 0 rgba(0,0,0,0.12); border: 2px solid #fff; }
+.drawer-list a:hover { background: #f7f7f7; }
+.logout-btn {
+	width: calc(100% - 24px);
+	margin: 12px;
+	display: inline-block;
+	text-align: center;
+	background: #111;
+	color: #fff;
+	border: 0;
+	padding: 12px 14px;
+	border-radius: 12px;
+	font-weight: 700;
+	font-size: 14px;
+	cursor: pointer;
+	box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+	transition: transform .08s ease, background .12s ease;
+}
+.logout-btn:hover { transform: translateY(-1px); background: #222; }
+
+/* Active (current) menu item */
+.drawer-list a.active {
+	background: #4CAF50;
+	color: #fff;
+	border-color: transparent;
+	box-shadow: none;
+}
+.drawer-list a.active:hover { background: #43a047; }

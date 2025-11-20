@@ -1,0 +1,29 @@
+version: "3.8" # Especifica la versión de Docker Compose  
+
+services: # Definimos los servicios
+  postgres:
+    image: postgres # Usamos la imagen oficial de PostgreSQL
+    container_name: gym-postgres  # Nombre del contenedor
+    ports:
+      - "5434:5432" # Mapeamos el puerto
+    environment: # Variables de entorno para configurar PostgreSQL
+      POSTGRES_USER: admin  # Usuario por defecto
+      POSTGRES_PASSWORD: admin  # Contraseña por defecto
+      POSTGRES_DB: db_gym  # Base de datos por defecto
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # Agregar volumen para persistencia
+
+  pgadmin: # Servicio para pgAdmin
+    image: dpage/pgadmin4 # Usamos la imagen oficial de pgAdmin
+    container_name: gym-pgadmin  # Nombre del contenedor
+    restart: always # Reiniciar siempre el contenedor si falla
+    environment: # Variables de entorno para configurar pgAdmin
+      PGADMIN_DEFAULT_EMAIL: admin@ejemplo.com # Email por defecto 
+      PGADMIN_DEFAULT_PASSWORD: admin  # Contraseña por defecto, cone esto pueden conectarse
+    ports:
+      - "8081:80" #Definimos el puerto
+    depends_on:
+      - postgres # pgAdmin depende del servicio de PostgreSQL
+
+volumes:
+  postgres_data:  # Definimos el volumen

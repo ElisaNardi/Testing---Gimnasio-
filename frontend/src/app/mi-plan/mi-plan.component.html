@@ -1,0 +1,144 @@
+
+<!-- ======= ENCABEZADO ======= -->
+<section class="header">
+  <!-- Izquierda: ícono decorativo -->
+  <div class="header-left">
+    <div class="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- Título principal -->
+  <div class="header-title">Mi plan</div>
+
+  <!-- Derecha: info del plan si existe -->
+  <div class="header-info">
+    <ng-container *ngIf="planVal">
+      <div class="info-line">
+        <span>Número de plan</span>
+        <strong>#{{ planVal.id_plan }}</strong>
+      </div>
+      <div class="info-line">
+        <span>Entrenador</span>
+        <strong>{{ planVal.entrenador }}</strong>
+      </div>
+      <div class="info-line">
+        <span>Fecha de vencimiento</span>
+        <strong>{{ formatearFecha(planVal.fecha_vencimiento) }}</strong>
+      </div>
+    </ng-container>
+  </div>
+</section>
+
+<!-- ======= BOTONES DE NAVEGACIÓN ENTRE DÍAS ======= -->
+<section class="navegacion-dias" *ngIf="!cargandoVal">
+  <ng-container *ngIf="planVal?.dias?.length > 0; else placeholderDias">
+    <button
+      *ngFor="let dia of planVal.dias"
+      class="btn-dia"
+      [class.activo]="dia.numero_dia === diaActual()"
+      (click)="irADia(dia.numero_dia)">
+      Día {{ dia.numero_dia }}
+    </button>
+  </ng-container>
+
+  <ng-template #placeholderDias>
+    <button
+      *ngFor="let dia of planPlaceholderVal.dias"
+      class="btn-dia"
+      [class.activo]="dia.numero_dia === diaActual()"
+      (click)="irADia(dia.numero_dia)">
+      Día {{ dia.numero_dia }}
+    </button>
+  </ng-template>
+</section>
+
+
+<!-- ======= ESTADOS ======= -->
+<section class="estado" *ngIf="cargandoVal">Cargando tu plan...</section>
+<section class="estado error" *ngIf="errorVal">{{ errorVal }}</section>
+
+<!-- ======= CONTENIDO PRINCIPAL: DÍA ACTUAL ======= -->
+<section class="contenido" *ngIf="!cargandoVal && planVal">
+  <ng-container *ngIf="diaActualDataVal as dia">
+    <!-- Chip con número de día -->
+    <div class="chip-dia">Día {{ dia.numero_dia }}</div>
+
+    <!-- Lista de ejercicios -->
+    <div class="fila-ejercicios">
+      <article class="card-ejercicio" *ngFor="let ej of dia.ejercicios; trackBy: trackEjercicio">
+        <!-- Columna izquierda: nombre, tipo, video -->
+        <div class="ej-col izquierda">
+          <h4 class="ej-nombre">{{ ej.nombre }}</h4>
+          <div class="ej-tipo">{{ ej.tipo }}</div>
+          <button class="link-video" (click)="abrirVideo(ej.link_video)" [disabled]="!ej.link_video">
+            Link video
+          </button>
+        </div>
+
+        <!-- Columna central: series y repeticiones -->
+        <div class="ej-col tabla">
+          <div class="tabla-mini">
+            <div class="th">Series</div>
+            <div class="th">Repeticiones</div>
+            <div class="td">{{ ej.series }}</div>
+            <div class="td">{{ ej.repeticiones }}</div>
+          </div>
+        </div>
+
+        <!-- Columna derecha: switch hecho -->
+        <div class="ej-col toggle">
+          <button class="switch" [class.on]="hechos.get(ej.id_ejercicio)" (click)="toggleHecho(ej)">
+            <span class="knob"></span>
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="acciones">
+      <button class="btn-terminar" (click)="terminarDia()">Terminar día</button>
+      <button class="btn-descargar" (click)="descargarPDF()">Descargar PDF</button>
+    </div>
+  </ng-container>
+</section>
+
+<!-- ======= PLACEHOLDER SI NO HAY PLAN ASIGNADO ======= -->
+<section class="contenido sin-plan" *ngIf="!cargandoVal && sinPlanVal && planPlaceholderVal as ph">
+  <div class="alerta-sin-plan">
+    Todavía no tenés un plan asignado. Te mostramos un ejemplo para que veas el formato.
+  </div>
+
+  <!-- Recorremos días del ejemplo -->
+ <ng-container *ngIf="planPlaceholderVal.dias[diaActual() - 1] as dia">
+  <div class="chip-dia">Día {{ dia.numero_dia }}</div>
+
+  <div class="fila-ejercicios">
+    <article class="card-ejercicio placeholder" *ngFor="let ej of dia.ejercicios">
+      <div class="ej-col izquierda">
+        <h4 class="ej-nombre placeholder-linea">Ejercicio</h4>
+        <div class="ej-tipo placeholder-linea">Tipo</div>
+        <button class="link-video" disabled>Link video</button>
+      </div>
+      <div class="ej-col tabla">
+        <div class="tabla-mini">
+          <div class="th">Series</div><div class="th">Repeticiones</div>
+          <div class="td">0</div><div class="td">0</div>
+        </div>
+      </div>
+      <div class="ej-col toggle">
+        <button class="switch" disabled>
+          <span class="knob"></span>
+        </button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Botón para avanzar al siguiente día del ejemplo -->
+  <div class="acciones">
+    <button class="btn-terminar" (click)="terminarDia()">Terminar día</button>
+  <div class="acciones-globales">
+      <button class="btn-descargar" (click)="descargarPDF()">Descargar PDF</button>
+    </div>
+  </div>
+</ng-container>

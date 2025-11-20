@@ -1,0 +1,162 @@
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  padding: 18px;
+  background: #4CAF50; /* Fondo común verde */
+  min-height: calc(100vh - 0px);
+  border-radius: 14px;
+  box-sizing: border-box;
+  border: 6px solid #2e7d32; /* darker green frame like the design */
+}
+
+/* Sidebar */
+.sidebar {
+  display: flex;
+  justify-content: flex-end;
+  /* create a small gutter so the white card sits inset from the green frame */
+  padding-left: 6px;
+}
+
+.sidebar-card {
+  width: 100%;
+  height: calc(100vh - 48px);
+  max-height: 780px;
+  background: #f8f5f0; /* Fondo crudo */
+  border-radius: 18px;
+  border: 1px solid #e0dbd6;
+  padding: 24px 0;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  margin-left: 6px; /* inset from the green frame */
+}
+
+/* Make sidebar card use column layout so logout sits at the bottom */
+.sidebar-card { display: flex; flex-direction: column; justify-content: space-between; }
+
+.menu-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #131515;
+  margin: 8px 24px 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e0dbd6;
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.logout-btn {
+  width: calc(100% - 24px);
+  margin: 0 12px 12px;
+  display: inline-block;
+  text-align: center;
+  background: #111; /* slightly darker */
+  color: #fff;
+  border: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  transition: transform .08s ease, background .12s ease;
+}
+.logout-btn:hover { transform: translateY(-1px); background: #222; }
+
+.menu-link {
+  width: 100%;
+  text-align: left;
+  background: white;
+  border: 2px solid #ffffff;
+  color: #1f1f1f;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all .2s ease;
+  text-decoration: none;
+  display: block;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.18);
+  font-weight: 700;
+}
+
+.menu-link:hover {
+  background: #f7f7f7;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+/* Active menu link */
+.menu-link.active {
+  background: #4CAF50;
+  color: #fff;
+  border-color: transparent;
+  box-shadow: none;
+}
+.menu-link.link.active { background: #4CAF50; color: #fff; }
+
+.menu-link.link {
+  background: white;
+  border: 2px solid #ffffff;
+  color: #1f1f1f;
+  text-decoration: none;
+  padding: 12px 16px;
+  border-radius: 10px;
+  display: block;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.18);
+  font-weight: 700;
+}
+
+/* Content */
+.content {
+  background: #4CAF50; /* Fondo verde detrás de la imagen */
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 10px; /* Aumenta el marco verde visible */
+  border: 4px solid #2e7d32; /* stronger inner green border */
+  box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+}
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - 48px);
+  max-height: 780px;
+  background-image: url('https://images.unsplash.com/photo-1558611848-73f7eb4001a1?q=80&w=1974&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  display: grid;
+  place-items: center;
+  border-radius: 12px; /* Acompaña el padding del contenedor para que no se vea blanco en esquinas */
+}
+
+.welcome-card {
+  background: white;
+  border-radius: 28px;
+  padding: 40px 56px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  text-align: center;
+}
+
+.welcome-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #e9ffea;
+  color: #2ecc71;
+  font-weight: 800;
+  margin-bottom: 8px;
+  border: 3px solid #a9f0b5;
+}
+
+.brand {
+  margin: 0;
+  font-size: 72px;
+  letter-spacing: 2px;
+}
